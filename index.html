@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d32"><meta name="description" content="Catatan offline merpati kolong">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>MERPATI KOLONG PRO</title>
+</head>
+<body>
+<header><div class="brand">🕊️ MERPATI KOLONG PRO</div><small>Catatan kandang pribadi • Offline</small></header>
+<nav><button class="tab active" data-tab="birds">Merpati</button><button class="tab" data-tab="training">Latihan</button><button class="tab" data-tab="care">Perawatan</button><button class="tab" data-tab="backup">Backup</button></nav>
+<main>
+<section id="birds" class="panel active">
+<div class="heading"><div><h1>Data merpati</h1><p>Nomor ring adalah identitas utama.</p></div><button id="addBird" class="primary">＋ Tambah</button></div>
+<input id="birdSearch" class="search" placeholder="Cari nomor ring atau nama…">
+<div id="birdList" class="cards"></div>
+</section>
+<section id="training" class="panel">
+<h1>Catatan latihan</h1><p>Setiap sesi dicatat untuk satu burung.</p>
+<form id="trainingForm" class="form">
+<label>Nomor ring<select id="trainingRing" required></select></label>
+<div class="grid2"><label>Tanggal<input id="trainingDate" type="date" required></label><label>Jarak (meter)<input id="distance" type="number" min="0" placeholder="700"></label></div>
+<div class="grid2"><label>Durasi (detik)<input id="duration" type="number" min="0"></label><label>Kecepatan (1–10)<input id="speed" type="number" min="1" max="10"></label></div>
+<div class="grid2"><label>Tenaga (1–10)<input id="power" type="number" min="1" max="10"></label><label>Stabilitas (1–10)<input id="stability" type="number" min="1" max="10"></label></div>
+<div class="grid2"><label>Mental (1–10)<input id="mental" type="number" min="1" max="10"></label><label>Konsistensi (1–10)<input id="consistency" type="number" min="1" max="10"></label></div>
+<label>Catatan<textarea id="trainingNotes" rows="2" placeholder="Contoh: mencok, cuaca, kondisi setelah terbang…"></textarea></label>
+<button class="primary" type="submit">Simpan latihan</button>
+</form><h2>Riwayat latihan</h2><div id="trainingList"></div>
+</section>
+<section id="care" class="panel">
+<h1>Perawatan</h1><p>Catat berat badan, kesehatan, dan pakan.</p>
+<form id="careForm" class="form">
+<label>Nomor ring<select id="careRing" required></select></label>
+<div class="grid2"><label>Tanggal<input id="careDate" type="date" required></label><label>Berat (gram)<input id="weight" type="number" min="1"></label></div>
+<label>Jenis catatan<select id="careType"><option>Kesehatan</option><option>Pakan</option><option>Mabung</option><option>Suplemen</option></select></label>
+<label>Catatan<textarea id="careNotes" rows="3" placeholder="Detail pemeriksaan atau jumlah pakan…"></textarea></label>
+<button class="primary" type="submit">Simpan catatan</button>
+</form><div id="careList"></div>
+</section>
+<section id="backup" class="panel">
+<h1>Backup & pemulihan</h1><p>Ekspor data secara berkala agar catatan tidak hilang jika HP rusak atau browser dibersihkan.</p>
+<div class="backupBox"><button id="exportBtn" class="primary">Unduh backup JSON</button><label class="fileButton">Pulihkan dari backup<input id="importFile" type="file" accept="application/json"></label></div>
+<p class="hint">Foto disimpan di penyimpanan browser pada perangkat ini. Ekspor backup mencakup data teks; simpan foto asli juga di galeri HP.</p>
+</section>
+</main>
+<dialog id="birdDialog"><form id="birdForm" class="form">
+<div class="dialogHead"><h2 id="dialogTitle">Tambah merpati</h2><button type="button" id="closeDialog" class="plain">✕</button></div>
+<label>Nomor ring *<input id="ring" required maxlength="40" placeholder="Contoh: ID-12345"></label>
+<label>Nama<input id="birdName" maxlength="60" placeholder="Nama panggilan"></label>
+<div class="grid2"><label>Jenis kelamin<select id="sex"><option value="">Belum diketahui</option><option>Jantan</option><option>Betina</option></select></label><label>Tanggal lahir<input id="birth" type="date"></label></div>
+<label>Garis keturunan<input id="bloodline" placeholder="Nama trah / asal"></label>
+<label>Ring bapak<input id="father" placeholder="Nomor ring (opsional)"></label><label>Ring induk<input id="mother" placeholder="Nomor ring (opsional)"></label>
+<label>Foto utama<input id="photo" type="file" accept="image/*"></label>
+<label>Catatan<textarea id="birdNotes" rows="2"></textarea></label>
+<button class="primary" type="submit">Simpan merpati</button>
+</form></dialog>
+<script src="app.js"></script>
+</body></html>

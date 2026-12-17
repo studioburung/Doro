@@ -1,0 +1,24 @@
+MERPATI KOLONG PRO — PWA v0.1 (prototipe)
+Dibuat untuk penggunaan melalui HP Android, tanpa JDK 17.
+
+FITUR SAAT INI
+- Data merpati: nomor ring unik, nama, jenis kelamin, tanggal lahir, garis keturunan, ring bapak/induk, foto utama, catatan.
+- Catatan latihan per individu: tanggal, jarak, durasi, penilaian 1–10, catatan.
+- Skor ringkas rata-rata dari penilaian yang diisi. Ini indeks pencatatan internal, bukan prediksi ilmiah kemampuan.
+- Catatan perawatan: berat badan, kesehatan, pakan, mabung, suplemen.
+- Ekspor dan impor backup JSON.
+- Database browser IndexedDB dan cache aplikasi untuk penggunaan offline setelah dibuka dari alamat HTTPS dan berhasil di-cache.
+
+CARA MEMAKAI DARI HP
+1. Ekstrak ZIP menggunakan aplikasi Files/ZArchiver.
+2. Untuk menjadikannya PWA yang dapat dipasang dan offline dengan andal, unggah isi folder ini ke layanan hosting statis HTTPS (misalnya GitHub Pages). Proses publikasi awal memerlukan internet.
+3. Buka alamat HTTPS hasil publikasi dengan Chrome Android.
+4. Pilih menu Chrome > Tambahkan ke layar utama / Install app.
+5. Buka aplikasi, tambahkan data, lalu coba mode pesawat untuk memeriksa akses offline.
+
+CATATAN PENTING
+- Membuka index.html langsung dari file manager (file://) bukan cara yang didukung untuk memasang PWA; service worker memerlukan secure context seperti HTTPS.
+- Foto utama disimpan sebagai data di IndexedDB browser. Backup JSON saat ini mencakup foto sebagai data URL bila ada, sehingga file backup dapat besar. Simpan backup di tempat aman.
+- Jangan hapus data situs/browser karena dapat menghapus database lokal. Ekspor backup secara berkala.
+- Ini prototipe awal, belum APK dan belum diuji pada semua HP. Silsilah, album foto perkembangan, grafik, validasi hubungan induk-anak, dan pengelolaan pasangan/breeding masih perlu ditambahkan.
+- Skor dihitung sebagai rata-rata nilai yang diisi (1–10) dikali 10; belum memakai bobot performa final.
